@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event GPT AI</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+
+    background:linear-gradient(135deg,#ffecd2,#fcb69f);
+}
+
+
+
+.container{
+    width:100%;
+    max-width:900px;
+
+    background:rgba(255,255,255,0.95);
+
+    border-radius:25px;
+
+    padding:40px;
+
+    box-shadow:0 15px 50px rgba(0,0,0,0.25);
+
+    border:2px solid #fff;
+
+    animation:fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+
+.subtitle{
+    text-align:center;
+    color:#6b4a36;
+    margin-bottom:30px;
+}
+
+.input-group{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+input{
+    flex:1;
+    min-width:250px;
+    padding:16px;
+
+    border-radius:12px;
+    border:2px solid #ffd1b3;
+
+    background:#fff7f0;
+
+    font-size:16px;
+
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#ff7a18;
+    box-shadow:0 0 10px rgba(255,122,24,0.4);
+}
+
+button{
+    width:100%;
+    padding:16px;
+
+    border:none;
+    border-radius:12px;
+
+    background:linear-gradient(to right,#ff512f,#f09819);
+
+    color:white;
+
+    font-size:18px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+.loading{
+    text-align:center;
+    margin-top:20px;
+    display:none;
+    font-weight:bold;
+    color:#d35400;
+}
+
+#result{
+    margin-top:25px;
+
+    background:#fff3e6;
+
+    border-left:6px solid #ff7a18;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    max-height:450px;
+    overflow-y:auto;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+#output{
+    white-space:pre-wrap;
+    line-height:1.7;
+    color:#4e342e;
+}
+
+.footer{
+    margin-top:20px;
+    text-align:center;
+    font-size:14px;
+    color:#6b4a36;
+}
+
+/* 📱 Responsive */
+@media(max-width:768px){
+    h1{
+        font-size:34px;
+    }
+    .container{
+        padding:25px;
+    }
+    .input-group{
+        flex-direction:column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Event GPT AI</h1>
+
+<p class="subtitle">
+Plan stunning events with AI ✨
+</p>
+
+<div class="input-group">
+<input type="text" id="event" placeholder="Event Type (Wedding, Fest...)">
+<input type="text" id="budget" placeholder="Budget ₹">
+</div>
+
+<button onclick="generateEvent()">✨ Generate Event Plan</button>
+
+<div class="loading" id="loading">
+⏳ Creating your dream event...
+</div>
+
+<div id="result">
+<pre id="output">
+Welcome 🎊
+
+Create beautiful events instantly using AI!
+</pre>
+</div>
+
+<div class="footer">
+Made with ❤️ | Event GPT AI
+</div>
+
+</div>
+
+<script>
+
+function generateEvent(){
+
+    const event = document.getElementById("event").value;
+    const budget = document.getElementById("budget").value;
+
+    if(event === "" || budget === ""){
+        alert("⚠ Please enter event type and budget.");
+        return;
+    }
+
+    document.getElementById("loading").style.display = "block";
+
+    fetch("/generate",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            event:event,
+            budget:budget
+        })
+    })
+
+    .then(res => res.json())
+
+    .then(data=>{
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("output").innerText = data.response;
+    })
+
+    .catch(err=>{
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("output").innerText = "❌ Error generating event.";
+    });
+}
+
+</script>
+
+</body>
+</html>
